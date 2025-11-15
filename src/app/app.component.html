@@ -1,0 +1,24 @@
+<main>
+  <app-recursos-aprendizaje />
+
+  <hr />
+
+  <app-autenticacion />
+  <!-- @if (esAdmin()) {
+  <p>Solo los administradores veran esto</p>
+  } -->
+
+  <!-- <p *ngIf="esAdmin()">Solo los administradores veran esto</p> -->
+  <!-- <ng-template appAutenticacion="admin">
+    <p>Solo los administradores veran esto</p>
+  </ng-template> -->
+  <p *appAutenticacion="'admin'" appMonitor class="contenido-protegido admin">
+    Solo los administradores veran esto
+  </p>
+  <p *appAutenticacion="'usuario'" class="autenticado">
+    Los usuarios regulares veran esto
+  </p>
+  <p *appAutenticacion="'invitado'" class="no-autenticado">
+    Los invitados veran esto
+  </p>
+</main>
